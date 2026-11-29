@@ -35,7 +35,7 @@ TypeScript domain workflows use Effect 4.1.5: Schema at boundaries, tagged error
 
 Helius delivery is an untrusted notification even after bearer authentication. Indexing independently checks the configured program and finalized transaction before recording settlement; signatures deduplicate deliveries in Postgres. Chain facts and merchant/client metadata must keep separate provenance. Never render a claimed merchant label as an authenticated on-chain identity.
 
-Cloud Run hosts the Next.js standalone app; Cloud SQL PostgreSQL stores activity. A separate ingestion service is an option if public webhook ingress and the private operator console need different authentication. Secret Manager holds RPC/webhook/database credentials. No signing key is required by the indexer. Real-time delivery can use polling first; durable SSE/pubsub and alerts follow once reconciliation and operator auth exist.
+The former Cloud Run test deployment is retired. A future hosted deployment could run the Next.js standalone app on Cloud Run with Cloud SQL PostgreSQL for activity; that infrastructure is not currently provisioned. A separate ingestion service is an option if public webhook ingress and the private operator console need different authentication. Secret Manager would hold RPC/webhook/database credentials. No signing key is required by the indexer. Real-time delivery can use polling first; durable SSE/pubsub and alerts follow once reconciliation and operator auth exist.
 
 ## Before handling real funds
 

@@ -93,16 +93,16 @@ and TLS verification remains enabled.
 - `packages/mcp`: stdio tools for balance, policy and safe paid requests; no treasury key or policy-editing tool.
 - `packages/indexer`: Effect services/workflows, authenticated intake, finalized RPC verification, idempotent Postgres writes, migrations, and reconciliation.
 - `infra/local` / `scripts`: shared local setup, Surfpool fixtures and payment example; no duplicated production payment implementation.
-- `infra/gcp`: Cloud Run test deployment, keyless GitHub CI/CD, and future live-indexing setup.
+- `infra/gcp`: GCP retirement record and reusable, unconfigured container-build examples.
 
 Effect **4.1.5** is the TypeScript runtime and validation foundation. Pure rendering, codecs and immutable constants stay ordinary code. Solana Kit **8.6.0**, x402 **2.32.0**, Anchor **1.2.2**, Next.js **16.4.6**, React **19.3.1**, and TypeScript **7.0.2** were checked against stable registries on 2026-11-22 and pinned with lockfiles.
 
 ## Before production funds
 
-The program, real local settlement and database path are exercised locally. Local policy signing uses only the generated fake-funds owner. The configured Live workspace uses an ordinary Wallet Standard owner for vault creation, deposits/withdrawals, policy changes, and Freeze/Resume against a preexisting deployed program. Squads execution, tenant authentication, external devnet settlement, independent security review/fuzzing, and production funds readiness remain open. See [Live configuration](apps/site/content/docs/production.mdx#configure-a-deployed-program). The GCP test deployment hosts the site/docs and a demo dashboard. Local-only routes are disabled in production. No mainnet program is deployed.
+The program, real local settlement and database path are exercised locally. Local policy signing uses only the generated fake-funds owner. The configured Live workspace uses an ordinary Wallet Standard owner for vault creation, deposits/withdrawals, policy changes, and Freeze/Resume against a preexisting deployed program. Squads execution, tenant authentication, external devnet settlement, independent security review/fuzzing, and production funds readiness remain open. See [Live configuration](apps/site/content/docs/production.mdx#configure-a-deployed-program). The GCP test deployment was shut down on November 29, 2026; run the site/docs and dashboard locally. Local-only routes are disabled in production. No mainnet program is deployed.
 
 Budgets use fixed windows and minimum payment spacing. A freeze takes effect when its transaction executes; no fixed millisecond finality is promised. USDC v1 pins the official mint and legacy token program. Latest x402 smart-wallet verification must be explicitly enabled and allowlist the deployed Brim program.
 
 See the [product direction](docs/product-direction.md) for Auto / Ask / Block, signed approvals and the future opt-in threat feed. Those expanded features are not implemented in v1.
 
-Read [architecture decisions](docs/architecture.md), [contract interface](docs/contract-interface.md), and [GCP deployment preparation](infra/gcp/README.md).
+Read [architecture decisions](docs/architecture.md), [contract interface](docs/contract-interface.md), and [GCP deployment retirement](infra/gcp/README.md).
